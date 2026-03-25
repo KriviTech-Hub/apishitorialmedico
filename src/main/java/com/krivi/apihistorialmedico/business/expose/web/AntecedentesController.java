@@ -14,10 +14,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/paciente")
+@RequestMapping("/antecedentes")
 @Slf4j
 @CrossOrigin(origins = "*", methods= {RequestMethod.GET,RequestMethod.POST,RequestMethod.PUT})
-public class PacienteController {
+public class AntecedentesController {
 
 
   @Autowired
@@ -36,13 +36,13 @@ public class PacienteController {
     }
   }
 
-  @GetMapping("/findById/{idPaciente}")
-  public ResponseEntity<ResponseModelGet<AntecedentesResponse>> findById(@PathVariable("idPaciente") int idPaciente) {
+  @GetMapping("/findById/{idAntecedente}")
+  public ResponseEntity<ResponseModelGet<AntecedentesResponse>> findById(@PathVariable("idAntecedente") int idAntecedente) {
 
     ResponseModelGet<AntecedentesResponse> responseModelGet = new ResponseModelGet<>();
     try {
 
-      return ResponseEntity.status(HttpStatus.OK).body(antecedentesService.findById(idPaciente));
+      return ResponseEntity.status(HttpStatus.OK).body(antecedentesService.findById(idAntecedente));
     } catch (Exception e) {
       responseModelGet.setMensaje(Constant.MENSAJE_ERROR);
       responseModelGet.setError(e.getMessage());
@@ -50,12 +50,12 @@ public class PacienteController {
     }
   }
 
-  @PostMapping("/insert/paciente")
-  public ResponseEntity<ResponseModelSet> create(@RequestBody AntecedentesRequest doctorRequest) {
+  @PostMapping("/insert/antecedente")
+  public ResponseEntity<ResponseModelSet> create(@RequestBody AntecedentesRequest antecedentesRequest) {
 
     ResponseModelSet responseModelSet = new ResponseModelSet();
     try {
-      return ResponseEntity.status(HttpStatus.CREATED).body(antecedentesService.save(doctorRequest));
+      return ResponseEntity.status(HttpStatus.CREATED).body(antecedentesService.save(antecedentesRequest));
     } catch (Exception e) {
       responseModelSet.setMensaje(Constant.MENSAJE_GUARDAR_ERROR);
       responseModelSet.setError("Error al realizar el insert en la base de datos: " + e.getMessage());
@@ -63,7 +63,7 @@ public class PacienteController {
     }
   }
 
-  @PutMapping("/update/{idDoctor}")
+  @PutMapping("/update/{idAntecedente}")
   public ResponseEntity<ResponseModelSet> update(@RequestBody AntecedentesRequest antecedentesRequest, @PathVariable int idAntecedente) {
 
 
