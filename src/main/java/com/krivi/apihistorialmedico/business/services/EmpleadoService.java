@@ -9,11 +9,11 @@ public interface EmpleadoService {
 
   ResponseModelGet<EmpleadoResponse> getAllActive();
 
-  ResponseModelGet<EmpleadoResponse> findById(int idAnalisis);
+  ResponseModelGet<EmpleadoResponse> findById(int idEmpleado);
 
-  ResponseModelSet save(EmpleadoRequest analisisRequest);
+  ResponseModelSet save(EmpleadoRequest empleadoRequest);
 
-  ResponseModelSet update(EmpleadoRequest analisisRequest);
+  ResponseModelSet update(EmpleadoRequest empleadoRequest);
 
 
 }

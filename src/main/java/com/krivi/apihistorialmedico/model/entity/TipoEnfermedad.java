@@ -27,5 +27,7 @@ public class TipoEnfermedad {
   @JsonManagedReference
   private List<Consulta> consultas;
 
-
+  public TipoEnfermedad(Integer idTipoEnfermedad) {
+    this.idTipoEnfermedad = idTipoEnfermedad;
+  }
 }

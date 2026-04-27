@@ -20,10 +20,10 @@ public class ConsultaResponse {
   Double peso;
   Date fechaConsulta;
   String tiempoEnfermedad;
-   String relatoPaciente;
+  String relatoPaciente;
   Integer idPaciente;
   Integer idTipoEnfermedad;
-  Integer IdUsuario;
+  Integer idUsuario;
 
 
 }

@@ -16,8 +16,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.krivi.apihistorialmedico.util.Constant.MENSAJE_GUARDAR_ERROR;
-import static com.krivi.apihistorialmedico.util.Constant.MENSAJE_GUARDAR_OK;
+import static com.krivi.apihistorialmedico.util.Constant.*;
 
 @Service
 @Slf4j
@@ -119,11 +118,11 @@ public class AntecedentesServiceImpl implements AntecedentesService {
       antecedentes.setPaciente(new Paciente(analisisRequest.getIdPaciente()));
 
       antecedentesRepository.save(antecedentes);
-      responseModelSet.setMensaje(MENSAJE_GUARDAR_OK);
+      responseModelSet.setMensaje(MENSAJE_EDITAR_OK);
       return responseModelSet;
 
     } catch (Exception e) {
-      log.error("save(): " + e.getMessage());
+      log.error("update(): {}", e.getMessage());
       responseModelSet.setMensaje(MENSAJE_GUARDAR_ERROR);
       return responseModelSet;
     }

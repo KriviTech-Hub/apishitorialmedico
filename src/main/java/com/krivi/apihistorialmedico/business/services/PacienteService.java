@@ -11,9 +11,9 @@ public interface PacienteService {
 
   ResponseModelGet<PacienteResponse> findById(int idAnalisis);
 
-  ResponseModelSet save(PacienteRequest analisisRequest);
+  ResponseModelSet save(PacienteRequest pacienteRequest);
 
-  ResponseModelSet update(PacienteRequest analisisRequest);
+  ResponseModelSet update(PacienteRequest pacienteRequest);
 
 
 }
